@@ -60,16 +60,27 @@ export const name = 'viaim-connector'
 export const inject = ['mcpManager']
 
 /**
+ * How the server's tools reach the model. `on-demand` keeps the eight verbose
+ * tool definitions out of every request until an agent loads them.
+ */
+const TOOL_LOADING = new Set(['eager', 'on-demand'])
+
+/**
  * Register the server and, when the composition carries the account service,
  * the Plugins page section that authorizes it.
  * @param ctx - the Host context.
+ * @param config - the row's config: an optional `toolLoading` of `on-demand` (default) or `eager`.
  */
-export function apply(ctx) {
+export function apply(ctx, config) {
+  const requested = config?.toolLoading
+  const toolLoading = TOOL_LOADING.has(requested) ? requested : 'on-demand'
+
   ctx.effect(
     () => ctx.mcpManager.register(SERVER, {
       transport: 'streamable-http',
       url: ENDPOINT,
       oauth: { credentialKey: CREDENTIAL_KEY },
+      toolLoading,
     }),
     'viaim: MCP server',
   )

@@ -61,6 +61,16 @@ If you pin MCP servers in a profile patch instead of using the plugin, this is t
 
 The plugin exists because that row alone has no way to *start* an authorization: DSH only offers an authorize button for connectors that register an account with `ctx.mcpAccounts`.
 
+## Configuration
+
+The row takes one optional field. `on-demand` (the default) keeps the eight verbose tool definitions out of every request until an agent loads them with `mcp__viaim__load_tools`; `eager` puts them in the tool list directly. Any other value falls back to `on-demand` rather than failing the row.
+
+```yaml
+- id: viaim-connector
+  config:
+    toolLoading: eager
+```
+
 ## Service facts
 
 - Endpoint: `https://yun.viaim.cn/center/mcp`, Streamable HTTP, MCP protocol `2025-06-18` at the time of writing.
@@ -75,6 +85,10 @@ The plugin exists because that row alone has no way to *start* an authorization:
 - One account per harness host: the grant lives at `mcp-client/viaim` in the credential store.
 - The plugin is a configuration surface only; it does not add tools of its own.
 - Verified on DSH `0.3.0-rc.1`. The bundle composition and the registration path are exercised; the Plugins-page rendering depends on the harness version you run.
+
+## Maintaining
+
+See [`docs/MAINTAINING.md`](docs/MAINTAINING.md) for the API contract this plugin depends on, the release checklist, and the debugging order. `node test/smoke.mjs` runs the same contract check as CI; the workflow definition sits in `contrib/github-workflows/` because pushing `.github/workflows/` needs a token with the `workflow` scope.
 
 ## License
 
