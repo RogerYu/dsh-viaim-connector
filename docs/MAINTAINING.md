@@ -92,6 +92,18 @@ turn CI on, either grant the scope first (`gh auth refresh -s workflow`, then
 file in through the web UI. Until then, run `node test/smoke.mjs` before a
 release; it is the same check.
 
+## Network on the author's machine
+
+`github.com` does not answer directly from this Mac; `api.github.com` does. The
+local proxy listens on `127.0.0.1:7897` (ClashX Meta's `mixed-port`), and this
+repository sets `http.proxy`/`https.proxy` to it in its own `.git/config`, so
+ordinary `git fetch` and `git push` work while that proxy runs. When the proxy
+is off, git fails with a connection refusal to 7897 rather than a DNS error,
+which is the fastest way to tell the two situations apart.
+
+Cloning elsewhere needs no such setting. This is a fact about one machine, not
+about the plugin.
+
 ## Known limits, worth restating in issues
 
 One account per Host, because the grant has a single stable address. The
