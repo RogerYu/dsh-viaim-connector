@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "viaim 连接器",
+    "description": "通过 viaim 的 MCP 服务器读取你的录音记录，在插件页点一下即可完成 OAuth 授权。",
+    "detail": "docs/DETAIL.md"
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "name": "dsh-viaim-connector",
+  "version": "1.0.0",
+  "description": "Connects viaim recordings to DeepSeek Harness as an OAuth MCP connector with a one-click account on the Plugins page.",
+  "type": "module",
+  "exports": {
+    ".": "./index.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "files": [
+    "index.js",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "docs",
+    "icon.svg",
+    "README.md",
+    "LICENSE"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  },
+  "keywords": [
+    "dsh",
+    "dsh-bundle",
+    "deepseek-harness",
+    "mcp",
+    "viaim"
+  ],
+  "license": "MIT"
+}

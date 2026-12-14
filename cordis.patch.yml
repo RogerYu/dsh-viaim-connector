@@ -1,0 +1,5 @@
+# The viaim connector's only row: a Host plugin that registers viaim's remote MCP
+# server plus the account section that authorizes it on the Plugins page.
+- insert:
+    - id: viaim-connector
+      name: 'dsh-viaim-connector'
