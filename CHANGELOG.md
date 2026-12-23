@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.1.1
+
+Chinese and English onboarding, a fictional example of tracing a decision across conversations, and repository metadata for community catalogs. No change to runtime code, OAuth scope or credential storage.
+
+新增中英文上手指南、跨对话追踪决定的虚构示例和市场索引元数据。插件运行逻辑、授权范围和凭据存储方式不变。
+
 ## 1.1.0
 
 - Configurable tool loading: the row's `config.toolLoading` accepts `on-demand`

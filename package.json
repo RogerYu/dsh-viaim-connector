@@ -1,7 +1,13 @@
 {
   "name": "dsh-viaim-connector",
-  "version": "1.1.0",
-  "description": "Connects viaim recordings to DeepSeek Harness as an OAuth MCP connector with a one-click account on the Plugins page.",
+  "version": "1.1.1",
+  "description": "Bring personal context from viaim into DeepSeek Harness. Compare transcripts and trace decisions across conversations with read-only MCP access.",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/RogerYu/dsh-viaim-connector.git"
+  },
+  "homepage": "https://rogeryu.github.io/dsh-viaim-connector/",
+  "bugs": { "url": "https://github.com/RogerYu/dsh-viaim-connector/issues" },
   "type": "module",
   "exports": {
     ".": "./index.js",
@@ -30,9 +36,13 @@
   },
   "keywords": [
     "dsh",
+    "dsh-plugin",
     "dsh-bundle",
     "deepseek-harness",
     "mcp",
+    "personal-context",
+    "transcripts",
+    "viaim-rise",
     "viaim"
   ],
   "license": "MIT"

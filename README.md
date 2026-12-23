@@ -1,8 +1,61 @@
-# dsh-viaim-connector
+# viaim × DeepSeek Harness
 
-Reads your [viaim](https://www.viaim.cn) recordings inside [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness) through viaim's MCP server, with a one-click OAuth account on the **Plugins** page.
+**把散落在不同对话里的个人上下文带回 DSH。**
 
-中文说明见下方 [中文](#中文)。
+**Bring the context of past conversations into your next decision.**
+
+[中文](#中文) · [English](#english) · [安装指南 / Setup](https://rogeryu.github.io/dsh-viaim-connector/) · [下载 / Releases](https://github.com/RogerYu/dsh-viaim-connector/releases)
+
+## 中文
+
+**「我记得周五交初稿。后来是不是改了？」**
+
+周一开会定了周五，周三路上聊了两句，改成周四。只读周一的会议纪要，你会得到一个有出处、却已经过时的答案。
+
+![虚构示例：DSH 对照周一和周三的两条记录，发现交期提前一天。Fictional example: tracing a deadline change across two records.](https://raw.githubusercontent.com/RogerYu/dsh-viaim-connector/main/docs/context-demo.png)
+
+### 为什么是 viaim Rise？
+
+[viaim Rise](https://www.viaim.cn/#/product-rise) 让耳机成为**个人上下文的收集器，也让新信息成为行动的触发器**。你可以主动开启倾听，或指定倾听时段。经你授权，viaim 可以从对话和倾听结果里提取偏好、事实和任务背景，在情况变化时给出提醒。一次临时改口，可能比整场会议更值得记住。
+
+这个独立开源连接器解决的是下一步：当你回到 [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness) 准备做事时，让 DSH 按需读取 viaim 账号里可用的记录、转写和已有摘要。你不必逐条复制。**你发起问题，DSH 对照记录并起草下一步；插件本身没有后台监听或自动执行任务的功能。** 它连接的是账号，不直接控制耳机，也不要求必须使用 Rise。
+
+### 试着这样问
+
+> 只看我选中的周一会议和周三谈话。交稿日变了吗？引用各自的原话和日期。如果只是提议、没有确认，请标出来。最后帮我拟一句确认消息，先别发。
+
+> 从上次复盘以来更新的记录里，先列出和新品有关的标题，等我选好再读。哪些想法反复出现？哪些是我明确答应要做的？
+
+### 安装与验证
+
+需要带 MCP 管理器和账号界面的 DSH，版本范围为 `^0.3.0-rc.1`。下载 [v1.1.1 源码](https://github.com/RogerYu/dsh-viaim-connector/archive/refs/tags/v1.1.1.zip) 并解压。在「插件」中点「添加插件」，选择包含 `package.json` 的目录；或使用下方命令安装到 desktop 配置。
+
+```sh
+git clone --branch v1.1.1 --depth 1 https://github.com/RogerYu/dsh-viaim-connector.git
+dsh plugin --profile desktop add "$PWD/dsh-viaim-connector"
+```
+
+启用「viaim 连接器」，在运行 DSH 的电脑上点「连接 viaim」，用 viaim App 的同一账号在浏览器里同意只读授权。试问「只列出最近三条 viaim 记录的标题，不读正文」，检查是否真的调用了 viaim 工具。每台主机对应一个账号，凭据由 DSH 保存和续期。如需清除本地授权，请先退出账号再卸载。
+
+**隐私与边界。** 仅有 `records:read` 权限，不能增删改 viaim 记录。可列出倾听、融合、上传等记录，具体内容取决于服务端返回。它不读取手机通知或 viaim 的完整记忆库，也不把 Rise 的提醒推送到 DSH。只读不等于仅在本地处理：工具返回的内容可能进入你所选模型的上下文。请在获得必要同意后记录和使用对话，按需缩小查询范围。参见 [viaim 隐私政策 §3、§4、§7](https://h.viaim.cn/pages/webstatic/viaim-privacy.html)。
+
+MIT 许可，社区独立开发，与 viaim 和 DeepSeek 官方无隶属关系。
+
+## English
+
+**“Wasn't the first draft due Friday? Did we change that?”**
+
+On Monday the team agreed on Friday. In a brief conversation on Wednesday, the deadline moved to Thursday. Monday's minutes alone would give you a well-sourced but outdated answer.
+
+With [viaim Rise](https://www.viaim.cn/#/product-rise), you can turn on Listening or set a schedule. With your permission, viaim can draw on conversations and listening results to remember preferences, facts and commitments. A change in context can prompt a reminder. Sometimes the most important update happens outside the meeting.
+
+This independent connector lets you **ask DeepSeek Harness to pick up where those conversations left off**. It reads available records from your viaim account, not directly from the hardware. Rise is an example, not a requirement. The connector does not start recording, subscribe to live events, read your phone notifications or import your entire viaim memory. It does not send messages or run tasks in the background.
+
+> Compare only the Monday and Wednesday records I selected. Quote the dates and wording. Was Thursday agreed or merely suggested? Draft a confirmation, but don't send it.
+
+> List titles related to the launch updated since my last review. Let me choose which transcripts to read. Separate recurring ideas from commitments I actually made.
+
+**Privacy.** Read-only does not mean local-only. Tool results may be processed by your chosen model. Obtain the necessary consent and limit requests to the records you need. See [viaim’s privacy policy, sections 3, 4 and 7 (Chinese)](https://h.viaim.cn/pages/webstatic/viaim-privacy.html). Sign out before uninstalling if you want to remove the local grant.
 
 ## What it does
 
@@ -16,14 +69,15 @@ Tools the server publishes, once authorized:
 
 ## Install
 
-Either path works; both need DSH with the MCP manager (the Web and Desktop profiles mount it).
+Use DSH `^0.3.0-rc.1` with the MCP manager and account UI. Download and extract the [v1.1.1 source archive](https://github.com/RogerYu/dsh-viaim-connector/archive/refs/tags/v1.1.1.zip).
 
-From the Plugins page: **Plugins** > **Add plugin**, then pick this directory.
+From the Plugins page: **Plugins** > **Add plugin**, then pick the extracted directory containing `package.json`.
 
 From a shell:
 
 ```sh
-dsh plugin --profile desktop add /path/to/dsh-viaim-connector
+git clone --branch v1.1.1 --depth 1 https://github.com/RogerYu/dsh-viaim-connector.git
+dsh plugin --profile desktop add "$PWD/dsh-viaim-connector"
 ```
 
 Enable the bundle if it arrives disabled, open **Plugins**, find the **viaim connector** card, and press **Connect viaim**. A browser window opens; sign in with the account you use in the viaim app and approve the requested read access. The card then shows the connected state.
@@ -92,22 +146,4 @@ See [`docs/MAINTAINING.md`](docs/MAINTAINING.md) for the API contract this plugi
 
 ## License
 
-MIT. Not affiliated with viaim. "viaim" and its marks belong to their owner; the icon here is original artwork.
-
----
-
-## 中文
-
-在 DeepSeek Harness 里读你的 viaim 录音记录，用 viaim 的 MCP 服务器，并在**插件页**提供一键 OAuth 授权。
-
-插件把 `https://yun.viaim.cn/center/mcp` 注册成 MCP 服务器，并把它的 OAuth 账号暴露到插件页。浏览器里授权一次，之后凭据由 DSH 保存和续期，工具以 `mcp__viaim__*` 出现在会话中。
-
-授权范围只有 **`records:read`（只读）**：可以列出和读取录音与摘要，不能新建、修改或删除。
-
-安装有两种方式：在**插件页**点「添加插件」选这个目录，或者执行 `dsh plugin --profile desktop add /path/to/dsh-viaim-connector`。启用后在插件页找到「viaim 连接器」卡片，点「连接 viaim」，浏览器里用 viaim App 的同一个账号登录并同意只读授权。
-
-验证时不要看卡片是否显示"已连接"，要让它真的跑一次工具，例如「列出我最近的三条 viaim 录音」，看到真实标题才算通。
-
-限制：浏览器回调是 DSH 自己 web 服务器的源，所以必须在运行 DSH 的那台机器上完成授权；一台主机对应一个账号，凭据存在 `mcp-client/viaim`。
-
-MIT 许可。与 viaim 官方无关，"viaim" 商标归其所有者；此处的图标为原创。
+MIT. Not affiliated with viaim or DeepSeek. Trademarks belong to their respective owners; the icon here is original artwork.

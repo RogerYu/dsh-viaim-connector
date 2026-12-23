@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "viaim connector",
-    "description": "Reads your viaim recordings through viaim's MCP server, with one-click OAuth on the Plugins page.",
+    "description": "Give DSH context from your viaim records. Compare conversations, cite what changed and draft a follow-up with read-only OAuth access.",
     "detail": "docs/DETAIL.md"
   }
 }

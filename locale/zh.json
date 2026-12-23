@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "viaim 连接器",
-    "description": "通过 viaim 的 MCP 服务器读取你的录音记录，在插件页点一下即可完成 OAuth 授权。",
+    "description": "用 viaim 记录为对话补充个人上下文。只读授权后，让 DSH 对照多次谈话，找出变化，引用原话，起草跟进。",
     "detail": "docs/DETAIL.md"
   }
 }

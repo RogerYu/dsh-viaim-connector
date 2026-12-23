@@ -105,14 +105,13 @@
   <section class="hero">
     <div class="kicker">Connect your workspace</div>
     <h1>把 viaim 连接到<br><em>DeepSeek Harness</em></h1>
-    <p class="lede">装一个连接器，浏览器里授权一次，之后在 DSH 的任意会话里直接读你的录音、转写和摘要。授权是只读的。</p>
+    <p class="lede">周一说周五交稿，周三路上又改了时间。让 DSH 对照两次谈话，找出最新决定和原话。<a href="https://www.viaim.cn/#/product-rise">viaim Rise</a> 可以在你开启倾听后收集上下文、根据变化给出提醒。连接器仅按需读取已授权记录，不会自动监听或推送消息。</p>
+    <p lang="en">Bring context from past conversations into your next decision. Compare viaim transcripts in DSH with read-only access. <a href="https://github.com/RogerYu/dsh-viaim-connector#english">English setup and privacy guide</a></p>
+    <img src="context-demo.png" width="1600" height="1000" style="width:100%;height:auto;border-radius:14px" alt="虚构示例：对照两次谈话，确认交稿提前一天">
     <div class="meta">
-      <span class="chip">更新于 2026/12/14</span>
+      <span class="chip">v1.1.1</span>
       <span class="chip">自定义 MCP 连接器 · 5 个步骤</span>
-      <span class="chip">适用于 DSH 0.3.0-rc.1 及以上</span>
-    </div>
-    <div class="tabs">
-      <span>ChatGPT</span><span>WorkBuddy</span><span>千问办公</span><span>Claude</span><span>豆包工作</span><span class="on">DeepSeek Harness</span>
+      <span class="chip">DSH ^0.3.0-rc.1</span>
     </div>
   </section>
 
@@ -135,11 +134,11 @@
     <div>
       <h3>安装 viaim 连接器</h3>
       <p>DSH 的 MCP 服务器可以由插件登记，连接器负责把 viaim 的服务器和它的授权入口一起装进来。两种装法，任选一种。</p>
-      <p>在界面里：打开侧边栏的<b>插件页</b>，点右上角「添加插件」，选择连接器所在的目录。</p>
+      <p>在界面里：<a href="https://github.com/RogerYu/dsh-viaim-connector/archive/refs/tags/v1.1.1.zip"><b>下载 v1.1.1 源码</b></a>并解压。打开侧边栏的<b>插件页</b>，点「添加插件」，选择包含 package.json 的目录。</p>
       <p>在终端里：</p>
       <pre><span class="c"># 装进当前在用的 profile，通常是 desktop</span>
-dsh plugin --profile desktop add /path/to/dsh-viaim-connector</pre>
-      <div class="shot">截图位：插件页的「添加插件」入口</div>
+git clone --branch v1.1.1 --depth 1 https://github.com/RogerYu/dsh-viaim-connector.git
+dsh plugin --profile desktop add "$PWD/dsh-viaim-connector"</pre>
     </div>
   </article>
 
@@ -149,7 +148,6 @@ dsh plugin --profile desktop add /path/to/dsh-viaim-connector</pre>
       <h3>打开插件页，找到 viaim 卡片</h3>
       <p>安装完成后，插件页会多出一张「viaim 连接器」的卡片，卡片上带它的账号区。如果卡片存在但处于关闭状态，先把它启用。</p>
       <div class="note"><b>还没有连接时</b>，卡片显示「未连接 viaim」，并给出一个「连接 viaim」按钮。</div>
-      <div class="shot">截图位：插件页的 viaim 连接器卡片（未连接状态）</div>
     </div>
   </article>
 
@@ -159,7 +157,6 @@ dsh plugin --profile desktop add /path/to/dsh-viaim-connector</pre>
       <h3>点击「连接 viaim」</h3>
       <p>DSH 会在你的默认浏览器里打开 viaim 的授权页。这个动作只在你要用的时候发生一次，之后凭据由 DSH 自己保存和续期。</p>
       <div class="note"><b>必须在运行 DSH 的这台机器上完成授权。</b>回调地址是本机 web 服务器的地址，通过代理或远程主机打开浏览器不会走完流程。</div>
-      <div class="shot">截图位：点击后浏览器的 viaim 授权页</div>
     </div>
   </article>
 
@@ -169,7 +166,7 @@ dsh plugin --profile desktop add /path/to/dsh-viaim-connector</pre>
       <h3>登录你的 viaim 账号并同意授权</h3>
       <p>用你在 viaim App 里使用的同一个账号登录。授权范围只有 <code class="inline">records:read</code>，也就是读取你的录音记录、转写和已有摘要，不能新建、修改或删除。</p>
       <p>同意后浏览器会显示授权已收到，回到 DSH，卡片变为「已连接，录音记录只读」。</p>
-      <div class="shot">截图位：登录并同意授权后的页面</div>
+      <div class="note">只读并不代表只在本地处理。工具返回内容可能进入所选模型的上下文，请在获得必要同意后按需读取。要清除本地授权，请先退出账号再卸载。</div>
     </div>
   </article>
 
@@ -186,7 +183,7 @@ dsh plugin --profile desktop add /path/to/dsh-viaim-connector</pre>
   <section class="next">
     <h2>下一步：问点有用的</h2>
     <p>确认通了之后，可以直接拿它做正事：</p>
-    <div class="demo">把今天早会的转写读一遍，列五个待办，标注各自由谁跟进。</div>
+    <div class="demo">只比较我选中的两条记录。交期改了吗？请引用原话，区分提议和已确认的决定，再帮我起草一句跟进消息，不要发送。</div>
   </section>
 
   <div class="section-head" style="margin-top:64px">
