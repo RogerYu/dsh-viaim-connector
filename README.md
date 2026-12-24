@@ -28,7 +28,13 @@
 
 ### 安装与验证
 
-需要带 MCP 管理器和账号界面的 DSH，版本范围为 `^0.3.0-rc.1`。下载 [v1.1.1 源码](https://github.com/RogerYu/dsh-viaim-connector/archive/refs/tags/v1.1.1.zip) 并解压。在「插件」中点「添加插件」，选择包含 `package.json` 的目录；或使用下方命令安装到 desktop 配置。
+需要带 MCP 管理器和账号界面的 DSH，版本范围为 `^0.3.0-rc.1`。如果已安装 `dsh` 命令行，可从 [npm](https://www.npmjs.com/package/dsh-viaim-connector/v/1.1.1) 安装到 desktop 配置：
+
+```sh
+dsh plugin --profile desktop add dsh-viaim-connector@1.1.1
+```
+
+**也可从源码安装，任选一种即可。** 下载 [v1.1.1 源码](https://github.com/RogerYu/dsh-viaim-connector/archive/refs/tags/v1.1.1.zip) 并解压。在「插件」中点「添加插件」，选择包含 `package.json` 的目录；或执行：
 
 ```sh
 git clone --branch v1.1.1 --depth 1 https://github.com/RogerYu/dsh-viaim-connector.git
@@ -69,7 +75,13 @@ Tools the server publishes, once authorized:
 
 ## Install
 
-Use DSH `^0.3.0-rc.1` with the MCP manager and account UI. Download and extract the [v1.1.1 source archive](https://github.com/RogerYu/dsh-viaim-connector/archive/refs/tags/v1.1.1.zip).
+Use DSH `^0.3.0-rc.1` with the MCP manager and account UI. With the `dsh` CLI, install the [npm package](https://www.npmjs.com/package/dsh-viaim-connector/v/1.1.1) into the desktop profile:
+
+```sh
+dsh plugin --profile desktop add dsh-viaim-connector@1.1.1
+```
+
+**Alternatively, install from source.** Download and extract the [v1.1.1 source archive](https://github.com/RogerYu/dsh-viaim-connector/archive/refs/tags/v1.1.1.zip).
 
 From the Plugins page: **Plugins** > **Add plugin**, then pick the extracted directory containing `package.json`.
 

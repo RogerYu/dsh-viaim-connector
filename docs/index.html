@@ -133,9 +133,10 @@
     <div class="num">01</div>
     <div>
       <h3>安装 viaim 连接器</h3>
-      <p>DSH 的 MCP 服务器可以由插件登记，连接器负责把 viaim 的服务器和它的授权入口一起装进来。两种装法，任选一种。</p>
+      <p>以下方式任选一种。如果已安装 dsh 命令行，可直接安装 <a href="https://www.npmjs.com/package/dsh-viaim-connector/v/1.1.1">npm 发布版</a>：</p>
+      <pre>dsh plugin --profile desktop add dsh-viaim-connector@1.1.1</pre>
       <p>在界面里：<a href="https://github.com/RogerYu/dsh-viaim-connector/archive/refs/tags/v1.1.1.zip"><b>下载 v1.1.1 源码</b></a>并解压。打开侧边栏的<b>插件页</b>，点「添加插件」，选择包含 package.json 的目录。</p>
-      <p>在终端里：</p>
+      <p>也可在终端里从源码安装：</p>
       <pre><span class="c"># 装进当前在用的 profile，通常是 desktop</span>
 git clone --branch v1.1.1 --depth 1 https://github.com/RogerYu/dsh-viaim-connector.git
 dsh plugin --profile desktop add "$PWD/dsh-viaim-connector"</pre>
