@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.1.3
+
+Publishing is now automated: pushing a `v*` tag runs `.github/workflows/publish.yml` and publishes to npm through trusted publishing (GitHub Actions OIDC). CI runs on every push and pull request. No runtime code changes.
+
+发布流程自动化：推送 `v*` tag 会触发 `.github/workflows/publish.yml`，通过 npm trusted publishing（GitHub Actions OIDC）发布；CI 在每次 push 和 PR 上运行。运行代码无改动。
+
 ## 1.1.2
 
 DSH 0.4 compatibility: `engines.dsh` now accepts `^0.4.0-rc.1` alongside `^0.3.0-rc.1`. Verified on DSH 0.4.0-rc.1; the MCP manager registration, account copy shape and OAuth credential key are unchanged. No runtime code changes.
