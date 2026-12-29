@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.1.2
+
+DSH 0.4 compatibility: `engines.dsh` now accepts `^0.4.0-rc.1` alongside `^0.3.0-rc.1`. Verified on DSH 0.4.0-rc.1; the MCP manager registration, account copy shape and OAuth credential key are unchanged. No runtime code changes.
+
+DSH 0.4 兼容：`engines.dsh` 现在同时接受 `^0.4.0-rc.1` 与 `^0.3.0-rc.1`。已在 DSH 0.4.0-rc.1 上验证；MCP 管理器注册、账号文案结构和 OAuth 凭据键均未变化，运行代码无改动。
+
 ## 1.1.1
 
 Chinese and English onboarding, a fictional example of tracing a decision across conversations, and repository metadata for community catalogs. No change to runtime code, OAuth scope or credential storage.

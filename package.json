@@ -1,6 +1,6 @@
 {
   "name": "dsh-viaim-connector",
-  "version": "1.1.1",
+  "version": "1.1.2",
   "description": "Bring personal context from viaim into DeepSeek Harness. Compare transcripts and trace decisions across conversations with read-only MCP access.",
   "repository": {
     "type": "git",
@@ -29,7 +29,7 @@
     }
   },
   "engines": {
-    "dsh": "^0.3.0-rc.1"
+    "dsh": "^0.3.0-rc.1 || ^0.4.0-rc.1"
   },
   "scripts": {
     "test": "node test/smoke.mjs"
