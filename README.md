@@ -154,7 +154,7 @@ The row takes one optional field. `on-demand` (the default) keeps the eight verb
 
 ## Maintaining
 
-See [`docs/MAINTAINING.md`](docs/MAINTAINING.md) for the API contract this plugin depends on, the release checklist, and the debugging order. `node test/smoke.mjs` runs the same contract check as CI; the workflow definition sits in `contrib/github-workflows/` because pushing `.github/workflows/` needs a token with the `workflow` scope.
+See [`docs/MAINTAINING.md`](docs/MAINTAINING.md) for the API contract this plugin depends on, the release checklist, and the debugging order. `node test/smoke.mjs` runs the same contract check as CI. Pushing a `v*` tag publishes to npm via GitHub Actions trusted publishing.
 
 ## License
 

@@ -77,20 +77,23 @@ even when the row is already enabled.
 
 ## Releasing
 
-Bump `version` in `package.json`, add a `CHANGELOG.md` entry, commit, then tag:
-`git tag v1.1.0 && git push --tags`, and publish a GitHub release whose notes
-are the changelog section. Keep `docs/index.html` in step with the UI: it is
-served from `docs/` on GitHub Pages and is what people read before installing.
+Bump `version` in `package.json`, add a `CHANGELOG.md` entry, commit, then tag
+and push: `git tag v1.1.2 && git push origin main v1.1.2`. The tag runs
+`.github/workflows/publish.yml`, which checks the tag against `package.json`,
+runs the smoke tests, and publishes to npm through trusted publishing (GitHub
+Actions OIDC); no npm publish token is stored in the repository. The npm
+package settings name this repository and the `publish.yml` workflow as the
+trusted publisher. Create a GitHub release whose notes are the changelog
+section. Keep `docs/index.html` in step with the UI: it is served from `docs/`
+on GitHub Pages and is what people read before installing.
 
 ## Continuous integration
 
-The workflow lives in `contrib/github-workflows/ci.yml` rather than in
-`.github/workflows/`. A token without the `workflow` scope cannot create or
-update that directory, and GitHub rejects the whole push, not just the file. To
-turn CI on, either grant the scope first (`gh auth refresh -s workflow`, then
-`git mv contrib/github-workflows/ci.yml .github/workflows/ci.yml`) or paste the
-file in through the web UI. Until then, run `node test/smoke.mjs` before a
-release; it is the same check.
+`.github/workflows/ci.yml` runs the syntax, manifest, bundle-patch and smoke
+checks on every push to `main` and on pull requests. The tag-triggered publish
+workflow in `.github/workflows/publish.yml` repeats those checks before it
+publishes. The original definitions remain in `contrib/github-workflows/` for
+reference.
 
 ## Network on the author's machine
 

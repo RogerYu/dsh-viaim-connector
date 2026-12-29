@@ -1,0 +1,42 @@
+name: publish
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  id-token: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          registry-url: https://registry.npmjs.org
+
+      - name: Use npm CLI with trusted publishing support
+        run: npm install -g npm@11.15.0
+
+      - name: Check tag matches package.json
+        run: node -e "const p=require('./package.json');const t=process.env.GITHUB_REF_NAME;if(t!=='v'+p.version){console.error('tag',t,'does not match package',p.version);process.exit(1)}"
+
+      - name: Syntax and manifest checks
+        run: |
+          node --check index.js
+          node -e "for (const f of ['package.json','locale/en.json','locale/zh.json']) { JSON.parse(require('fs').readFileSync(f,'utf8')); console.log(f,'ok') }"
+
+      - name: Bundle patch parses
+        run: ruby -ryaml -e 'p YAML.load_file("cordis.patch.yml")'
+
+      - name: Registration smoke test
+        run: node test/smoke.mjs
+
+      - name: Publish via trusted publishing
+        run: npm publish --access public
